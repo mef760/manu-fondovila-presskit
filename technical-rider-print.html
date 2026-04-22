@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Manu Fondovila — Technical Rider</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --blue: #2979ff;
+    --blue-dim: rgba(41,121,255,0.10);
+    --blue-border: rgba(41,121,255,0.30);
+    --bg: #08080f;
+    --bg2: #0f0f1a;
+    --bg3: #14141e;
+    --border: rgba(255,255,255,0.08);
+    --text: #e4e4ee;
+    --text-dim: rgba(228,228,238,0.55);
+    --text-muted: rgba(228,228,238,0.30);
+  }
+
+  html, body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    font-size: 10pt;
+    line-height: 1.6;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .page {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 0 auto;
+    padding: 16mm 14mm 14mm;
+    background: var(--bg);
+  }
+
+  /* HEADER */
+  .rider-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    padding-bottom: 10mm;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 10mm;
+  }
+  .header-left {}
+  .artist-name {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 28pt;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    color: var(--text);
+  }
+  .artist-name span { color: var(--blue); }
+  .doc-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 7.5pt;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-top: 5px;
+  }
+  .header-right {
+    text-align: right;
+  }
+  .header-right p {
+    font-size: 8pt;
+    color: var(--text-muted);
+    line-height: 1.8;
+  }
+  .header-right a { color: var(--blue); text-decoration: none; }
+
+  /* INTRO NOTE */
+  .intro-note {
+    background: var(--blue-dim);
+    border: 1px solid var(--blue-border);
+    border-left: 3px solid var(--blue);
+    border-radius: 6px;
+    padding: 8px 14px;
+    margin-bottom: 8mm;
+    font-size: 8.5pt;
+    color: var(--text-dim);
+    line-height: 1.65;
+  }
+  .intro-note strong { color: var(--text); font-weight: 500; }
+
+  /* SECTIONS */
+  .section {
+    margin-bottom: 8mm;
+    break-inside: avoid;
+  }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 4mm;
+  }
+  .section-number {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 7pt;
+    font-weight: 700;
+    color: var(--blue);
+    letter-spacing: 0.1em;
+    min-width: 18px;
+  }
+  .section-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 9.5pt;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text);
+  }
+  .section-line {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* EQUIPMENT TABLE */
+  .equipment-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .equipment-grid.three { grid-template-columns: 1fr 1fr 1fr; }
+
+  .eq-card {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 12px;
+  }
+  .eq-card.preferred {
+    border-color: var(--blue-border);
+    background: var(--blue-dim);
+  }
+  .eq-tag {
+    font-size: 6.5pt;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600;
+    margin-bottom: 3px;
+  }
+  .eq-tag.req { color: var(--text-muted); }
+  .eq-tag.pref { color: var(--blue); }
+  .eq-name {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 10.5pt;
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1.2;
+  }
+  .eq-sub {
+    font-size: 7.5pt;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+
+  /* SPECS TABLE */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 8.5pt;
+  }
+  th {
+    text-align: left;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 7pt;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    padding: 5px 8px;
+    border-bottom: 1px solid var(--border);
+    font-weight: 500;
+  }
+  td {
+    padding: 7px 8px;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    color: var(--text-dim);
+    vertical-align: top;
+    line-height: 1.5;
+  }
+  td:first-child {
+    color: var(--text);
+    font-weight: 400;
+    white-space: nowrap;
+  }
+  tr:last-child td { border-bottom: none; }
+  .check { color: var(--blue); font-weight: 600; }
+  .cross { color: var(--text-muted); }
+
+  /* TWO COL LAYOUT */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  /* CHECKLIST */
+  .checklist {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .checklist li {
+    font-size: 8.5pt;
+    color: var(--text-dim);
+    display: flex;
+    align-items: flex-start;
+    gap: 7px;
+    padding: 5px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    line-height: 1.45;
+  }
+  .checklist li:last-child { border-bottom: none; }
+  .checklist li::before {
+    content: '—';
+    color: var(--blue);
+    font-size: 8pt;
+    margin-top: 1px;
+    flex-shrink: 0;
+  }
+  .checklist li strong { color: var(--text); font-weight: 500; }
+
+  /* CONTACT STRIP */
+  .contact-strip {
+    margin-top: 10mm;
+    padding-top: 6mm;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .contact-strip p {
+    font-size: 8pt;
+    color: var(--text-muted);
+  }
+  .contact-strip a { color: var(--blue); text-decoration: none; }
+  .contact-strip .version {
+    font-size: 7pt;
+    color: var(--text-muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  /* PAGE BREAK */
+  .page-break { break-before: page; }
+
+  @media print {
+    @page { size: A4 portrait; margin: 0; }
+    html, body { background: var(--bg) !important; }
+    .page { margin: 0; padding: 16mm 14mm 14mm; min-height: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <header class="rider-header">
+    <div class="header-left">
+      <div class="artist-name">Manu <span>Fondovila</span></div>
+      <div class="doc-title">Technical Rider — DJ Performance · 2026</div>
+    </div>
+    <div class="header-right">
+      <p>fondovila@gmail.com</p>
+      <p>Buenos Aires, Argentina</p>
+      <p style="margin-top:4px;color:var(--blue)">v1.0 · Abril 2026</p>
+    </div>
+  </header>
+
+  <!-- INTRO -->
+  <div class="intro-note">
+    <strong>Nota para el promotor / venue:</strong> Este rider describe los requerimientos técnicos mínimos para la actuación de Manu Fondovila. El equipo listado como "Mínimo requerido" es indispensable. El equipo "Preferido" garantiza la mejor experiencia posible. Por favor confirmar disponibilidad del setup al menos <strong>72 horas antes</strong> del evento. Gracias por su colaboración.
+  </div>
+
+  <!-- 01 CDJs -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-number">01</span>
+      <span class="section-title">Reproductores / CDJs</span>
+      <div class="section-line"></div>
+    </div>
+    <div class="equipment-grid three">
+      <div class="eq-card preferred">
+        <div class="eq-tag pref">★ Preferido</div>
+        <div class="eq-name">Pioneer CDJ-3000</div>
+        <div class="eq-sub">× 3 unidades — Multi Player</div>
+      </div>
+      <div class="eq-card preferred">
+        <div class="eq-tag pref">★ Preferido</div>
+        <div class="eq-name">Pioneer CDJ-2000NXS2</div>
+        <div class="eq-sub">× 3 unidades — Nexus 2</div>
+      </div>
+      <div class="eq-card">
+        <div class="eq-tag req">Mínimo requerido</div>
+        <div class="eq-name">Pioneer CDJ-2000NXS</div>
+        <div class="eq-sub">× 3 unidades — Nexus</div>
+      </div>
+    </div>
+    <table style="margin-top:8px">
+      <tr>
+        <th>Requerimiento</th>
+        <th>Detalle</th>
+      </tr>
+      <tr>
+        <td>Cantidad</td>
+        <td>3 CDJs (configuración estándar: 2 izquierda + 1 derecha, o 2+2 si disponible)</td>
+      </tr>
+      <tr>
+        <td>Conexión LAN</td>
+        <td>Pro DJ Link activo entre los 3 reproductores y el mixer — <strong>imprescindible</strong></td>
+      </tr>
+      <tr>
+        <td>USB</td>
+        <td>Puerto USB funcional en cada unidad. Formateo FAT32 o exFAT.</td>
+      </tr>
+      <tr>
+        <td>Pantalla</td>
+        <td>Pantalla táctil operativa (CDJ-3000) o pantalla estándar (2000NXS)</td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- 02 MIXER -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-number">02</span>
+      <span class="section-title">Mixer / Consola DJ</span>
+      <div class="section-line"></div>
+    </div>
+    <div class="equipment-grid">
+      <div class="eq-card preferred">
+        <div class="eq-tag pref">★ Preferido</div>
+        <div class="eq-name">Pioneer DJM-A9</div>
+        <div class="eq-sub">4 canales · 32-bit DSP</div>
+      </div>
+      <div class="eq-card">
+        <div class="eq-tag req">Mínimo requerido</div>
+        <div class="eq-name">Pioneer DJM-900NXS / NXS2</div>
+        <div class="eq-sub">4 canales · Nexus en adelante</div>
+      </div>
+    </div>
+    <table style="margin-top:8px">
+      <tr>
+        <th>Requerimiento</th>
+        <th>Detalle</th>
+      </tr>
+      <tr>
+        <td>Send/Return</td>
+        <td>Efectos internos operativos. Canales de efectos habilitados.</td>
+      </tr>
+      <tr>
+        <td>Booth output</td>
+        <td>Salida booth independiente y funcional con control de volumen</td>
+      </tr>
+      <tr>
+        <td>Master output</td>
+        <td>XLR balanceado al sistema de PA principal</td>
+      </tr>
+      <tr>
+        <td>Faders</td>
+        <td>Crossfader y channel faders en buen estado, sin desgaste</td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- 03 MONITOR -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-number">03</span>
+      <span class="section-title">Monitor de Cabina (Booth)</span>
+      <div class="section-line"></div>
+    </div>
+    <div class="two-col">
+      <div>
+        <ul class="checklist">
+          <li><strong>1 monitor activo</strong> posicionado en la cabina, audible claramente desde la posición del DJ</li>
+          <li><strong>Potencia mínima recomendada:</strong> 200W RMS o superior</li>
+          <li>Conexión desde el <strong>Booth Output</strong> del mixer (XLR o TRS balanceado)</li>
+          <li>Control de volumen accesible desde la posición del DJ</li>
+          <li>Monitor orientado hacia el DJ, no hacia el público</li>
+        </ul>
+      </div>
+      <div>
+        <ul class="checklist">
+          <li><strong>Modelos aceptados:</strong> QSC K10.2, Yamaha DXR10, d&amp;b audiotechnik E8, o equivalente de calidad similar</li>
+          <li>El monitor <strong>no debe compartir señal</strong> con el sistema principal</li>
+          <li>Colocación sobre la cabina a <strong>altura de oídos</strong>, preferentemente</li>
+          <li>Sin distorsión ni problemas de fase</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- 04 CABINA / SETUP -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-number">04</span>
+      <span class="section-title">Cabina &amp; Setup</span>
+      <div class="section-line"></div>
+    </div>
+    <div class="two-col">
+      <div>
+        <table>
+          <tr><th colspan="2">Espacio físico</th></tr>
+          <tr><td>Superficie</td><td>Estable, nivelada. Mín. 120cm de ancho libre</td></tr>
+          <tr><td>Iluminación</td><td>Luz tenue en cabina para ver pantallas sin reflejos</td></tr>
+          <tr><td>Acceso</td><td>Entrada lateral a la cabina sin obstáculos</td></tr>
+          <tr><td>Altura</td><td>Cabina a altura estándar (90–100cm aprox.)</td></tr>
+        </table>
+      </div>
+      <div>
+        <table>
+          <tr><th colspan="2">Conectividad</th></tr>
+          <tr><td>Cables XLR</td><td>Todos los cables en perfecto estado</td></tr>
+          <tr><td>Power strips</td><td>Mín. 2 enchufes libres con tierra en cabina</td></tr>
+          <tr><td>Grounding</td><td>Masa / tierra eléctrica correcta en todo el equipo</td></tr>
+          <tr><td>Red LAN</td><td>Switch de red (RJ45) para Pro DJ Link</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- 05 PA SYSTEM -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-number">05</span>
+      <span class="section-title">Sistema de PA</span>
+      <div class="section-line"></div>
+    </div>
+    <ul class="checklist">
+      <li>Sistema de PA profesional <strong>adecuado al aforo y dimensiones del venue</strong></li>
+      <li>Respuesta de frecuencia plana y cubierta en el rango <strong>30Hz – 18kHz</strong></li>
+      <li>Subwoofers operativos con respuesta sólida en graves (kick bien definido, sin boominess)</li>
+      <li>Limitadores calibrados — sin clipping en el sistema; headroom mínimo de <strong>6dB</strong></li>
+      <li>Técnico de sonido presente durante <strong>toda la actuación</strong>, accesible y comunicado</li>
+      <li>Prueba de sonido confirmada al menos <strong>30 minutos antes</strong> del comienzo del set</li>
+    </ul>
+  </div>
+
+  <!-- 06 OTROS REQUERIMIENTOS -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-number">06</span>
+      <span class="section-title">Otros Requerimientos</span>
+      <div class="section-line"></div>
+    </div>
+    <div class="two-col">
+      <div>
+        <ul class="checklist">
+          <li><strong>Sin micrófonos</strong> en la cabina (no se requieren para la actuación)</li>
+          <li>El artista <strong>no utiliza laptop</strong> en la actuación — setup 100% DJ hardware</li>
+          <li>Nada de <strong>software de grabación activo</strong> sin consentimiento previo</li>
+          <li>No tocar ni mover el equipo <strong>durante el set</strong></li>
+        </ul>
+      </div>
+      <div>
+        <ul class="checklist">
+          <li>Hospitalidad: <strong>agua mineral</strong> (sin gas) disponible en cabina</li>
+          <li>Acceso a <strong>lista de invitados</strong> confirmada con el promotor</li>
+          <li>Cambios de último momento al setup deben ser <strong>comunicados con anticipación</strong></li>
+          <li>Contacto técnico del venue disponible desde <strong>arrival</strong></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTACT STRIP -->
+  <div class="contact-strip">
+    <div>
+      <p>Consultas técnicas &amp; booking: <a href="mailto:fondovila@gmail.com">fondovila@gmail.com</a></p>
+    </div>
+    <div class="version">Technical Rider · Manu Fondovila · 2026</div>
+  </div>
+
+</div>
+
+<script>
+  document.fonts.ready.then(() => {
+    setTimeout(() => window.print(), 600);
+  });
+</script>
+</body>
+</html>
